@@ -1,0 +1,22 @@
+## Interface: 16001
+## Title: ForeverCube
+## Notes: A 3D magic cube puzzle (2x2 to 10x10) with tutorials for WoW Forever.
+## Notes-deDE: Ein 3D-Zauberwürfel (2x2 bis 10x10) mit Tutorials für WoW Forever.
+## Author: Braindea7
+## Version: 1.0.0
+## X-License: MIT
+## SavedVariables: ForeverCubeDB
+## IconTexture: Interface\Icons\INV_Misc_Gem_Variety_01
+## AddonCompartmentFunc: ForeverCube_OnAddonCompartmentClick
+
+Locale.lua
+Cube.lua
+Solver.lua
+Solver4.lua
+Core.lua
+Render.lua
+Tutorial.lua
+UI.lua
+Leaderboard.lua
+MoveBook.lua
+Options.lua

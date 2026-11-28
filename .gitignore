@@ -1,0 +1,13 @@
+# build output of the packager
+.release/
+*.zip
+
+# python
+__pycache__/
+*.pyc
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+name: Package and release
+
+# Push a tag like v1.0.0 to build the zip, create a GitHub release and
+# (once the CurseForge project exists) upload it to CurseForge.
+#
+# CurseForge upload needs:
+#   1. "## X-Curse-Project-ID: <id>" in ForeverCube.toc
+#   2. repository secret CF_API_KEY (CurseForge > My API Tokens)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install lupa==2.8
+      - run: python tests/run_tests.py
+      - uses: BigWigsMods/packager@v2

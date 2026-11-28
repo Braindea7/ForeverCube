@@ -1,0 +1,14 @@
+package-as: ForeverCube
+
+enable-nolib-creation: no
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - tests
+  - .github
+  - .gitignore
+  - .gitattributes
+  - README.md
